@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" label="LaunchScreen">
+  <dependencies>
+    <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14090"/>
+  </dependencies>
+  <scenes>
+    <scene sceneID="LaunchScene">
+      <objects>
+        <view key="view" id="LaunchView" userLabel="Launch Screen View">
+          <rect key="frame" x="0.0" y="0.0" width="600" height="600"/>
+          <subviews>
+            <imageView key="brandingImage" id="BrandingImage" userLabel="Branding" translatesAutoresizingMaskIntoConstraints="NO" contentMode="scaleAspectFill">
+              <rect key="frame" x="0.0" y="0.0" width="600" height="600"/>
+              <image key="image" name="LaunchScreenBranding"/>
+            </imageView>
+          </subviews>
+          <constraints>
+            <constraint firstItem="BrandingImage" firstAttribute="leading" secondItem="superview" secondAttribute="leading" id="c1"/>
+            <constraint firstItem="BrandingImage" firstAttribute="trailing" secondItem="superview" secondAttribute="trailing" id="c2"/>
+            <constraint firstItem="BrandingImage" firstAttribute="top" secondItem="superview" secondAttribute="top" id="c3"/>
+            <constraint firstItem="BrandingImage" firstAttribute="bottom" secondItem="superview" secondAttribute="bottom" id="c4"/>
+          </constraints>
+        </view>
+      </objects>
+    </scene>
+  </scenes>
+</document>

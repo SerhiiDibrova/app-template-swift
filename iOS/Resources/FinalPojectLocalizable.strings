@@ -1,0 +1,9 @@
+"Refresh_button_title" = "Refresh";
+"Cancel_button_title" = "Cancel";
+"Add_item_button_title" = "Add Item";
+"Delete_item_button_title" = "Delete Item";
+"Place_order_to_save_button_title" = "Place Order to Save";
+"No_item_to_remove_message" = "No Item to remove";
+"Please_fill_data_message" = "Please Fill Data";
+"Save_success_message" = "Save Successfully";
+"Save_failed_message" = "Save Failed";

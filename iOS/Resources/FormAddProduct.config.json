@@ -1,0 +1,130 @@
+import Foundation
+
+public struct Point: Codable {
+    public let x: Int
+    public let y: Int
+    public init(x: Int, y: Int) { self.x = x; self.y = y }
+}
+
+public struct FormAddProductConfigModel: Codable {
+    public let trayHeight: Int
+    public let trayLocation: Point
+    public let ellipseLocation: Point
+    public let columns: [String: Bool]
+    public init(trayHeight: Int, trayLocation: Point, ellipseLocation: Point, columns: [String: Bool]) {
+        self.trayHeight = trayHeight
+        self.trayLocation = trayLocation
+        self.ellipseLocation = ellipseLocation
+        self.columns = columns
+    }
+}
+
+public final class FormAddProductConfigLoader {
+    public static func load(from bundle: Bundle = Bundle.main) -> FormAddProductConfigModel {
+        let defaultTrayHeight = 61
+        let defaultPoint = Point(x: 0, y: 0)
+
+        var trayHeight = defaultTrayHeight
+        var trayLocation = defaultPoint
+        var ellipseLocation = defaultPoint
+        var columns: [String: Bool] = [
+            "pID.UserAddedColumn": true,
+            "pTag.UserAddedColumn": true,
+            "pName.UserAddedColumn": true,
+            "pBrandName.UserAddedColumn": true,
+            "pStatus.UserAddedColumn": true,
+            "pMSRP.UserAddedColumn": true,
+            "pPerUnPrice.UserAddedColumn": true,
+            "pQuaPerUn.UserAddedColumn": true,
+            "pDisRate.UserAddedColumn": true,
+            "pUnStock.UserAddedColumn": true,
+            "pSize.UserAddedColumn": true,
+            "pColor.UserAddedColumn": true,
+            "pWeight.UserAddedColumn": true,
+            "pDisc.UserAddedColumn": true
+        ]
+
+        if let url = bundle.url(forResource: "FormAddProduct.config", withExtension: "json") {
+            do {
+                let data = try Data(contentsOf: url)
+                let raw = try JSONDecoder().decode(RawConfig.self, from: data)
+                if let th = raw.TrayHeight { trayHeight = th }
+                if let tl = raw.TrayLocation { trayLocation = tl }
+                if let el = raw.EllipseLocation { ellipseLocation = el }
+                if let cols = raw.Columns {
+                    for (key, value) in cols {
+                        columns[key] = value
+                    }
+                }
+                let defaultKeys = [
+                    "pID.UserAddedColumn",
+                    "pTag.UserAddedColumn",
+                    "pName.UserAddedColumn",
+                    "pBrandName.UserAddedColumn",
+                    "pStatus.UserAddedColumn",
+                    "pMSRP.UserAddedColumn",
+                    "pPerUnPrice.UserAddedColumn",
+                    "pQuaPerUn.UserAddedColumn",
+                    "pDisRate.UserAddedColumn",
+                    "pUnStock.UserAddedColumn",
+                    "pSize.UserAddedColumn",
+                    "pColor.UserAddedColumn",
+                    "pWeight.UserAddedColumn",
+                    "pDisc.UserAddedColumn"
+                ]
+                for k in defaultKeys {
+                    if columns[k] == nil {
+                        columns[k] = true
+                    }
+                }
+            } catch {
+                // silent fallback to defaults
+            }
+        }
+
+        return FormAddProductConfigModel(trayHeight: trayHeight, trayLocation: trayLocation, ellipseLocation: ellipseLocation, columns: columns)
+    }
+
+    struct RawConfig: Decodable {
+        let TrayHeight: Int?
+        let TrayLocation: Point?
+        let EllipseLocation: Point?
+        let Columns: [String: Bool]?
+
+        init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: DynamicCodingKey.self)
+            var th: Int? = nil
+            var tl: Point? = nil
+            var el: Point? = nil
+            var cols: [String: Bool]? = nil
+
+            for key in container.allKeys {
+                switch key.stringValue {
+                case "TrayHeight":
+                    th = try container.decodeIfPresent(Int.self, forKey: key)
+                case "TrayLocation":
+                    tl = try container.decodeIfPresent(Point.self, forKey: key)
+                case "EllipseLocation":
+                    el = try container.decodeIfPresent(Point.self, forKey: key)
+                default:
+                    if let val = try container.decodeIfPresent(Bool.self, forKey: key) {
+                        if cols == nil { cols = [:] }
+                        cols![key.stringValue] = val
+                    }
+                }
+            }
+
+            self.TrayHeight = th
+            self.TrayLocation = tl
+            self.EllipseLocation = el
+            self.Columns = cols
+        }
+
+        struct DynamicCodingKey: CodingKey {
+            var stringValue: String
+            init?(stringValue: String) { self.stringValue = stringValue }
+            var intValue: Int? { return nil }
+            init?(intValue: Int) { return nil }
+        }
+    }
+}

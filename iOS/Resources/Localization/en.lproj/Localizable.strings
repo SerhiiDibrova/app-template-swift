@@ -1,0 +1,14 @@
+"ThirdCategory_Title" = "Third Category";
+"Add_Button" = "Add";
+"Edit_Button" = "Edit";
+"Delete_Button" = "Delete";
+"Refresh_Button" = "Refresh";
+"Master_Category" = "Master Category";
+"Search_Placeholder" = "Search";
+"ThirdCategoryName_Label" = "Third Category Name";
+"Description_Label" = "Description";
+"Save_Button" = "Save";
+"Cancel_Button" = "Cancel";
+"Total_Record_Count" = "Total: %d";
+"Validate_RequiredFields" = "Please fill required fields.";
+"Validation_Uniqueness" = "Name already exists for this Master Category.";

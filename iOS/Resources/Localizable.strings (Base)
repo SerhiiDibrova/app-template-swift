@@ -1,0 +1,67 @@
+"Expense" = "Expense";
+"Expenses" = "Expenses";
+"NewExpense" = "New Expense";
+"EditExpense" = "Edit Expense";
+"ViewExpense" = "View Expense";
+"DeleteExpense" = "Delete Expense";
+
+"Amount" = "Amount";
+"Date" = "Date";
+"Category" = "Category";
+"Description" = "Description";
+"Notes" = "Notes";
+"Total" = "Total";
+
+"Subtotal" = "Subtotal";
+"TotalAmount" = "Total Amount";
+
+"Save" = "Save";
+"Cancel" = "Cancel";
+"Submit" = "Submit";
+"Back" = "Back";
+
+"ChooseDate" = "Choose Date";
+"EnterAmount" = "Enter amount";
+"PleaseEnterAmount" = "Please enter an amount";
+"AmountRequired" = "Amount is required";
+"AmountTooLarge" = "Amount is too large";
+"InvalidDate" = "Date is invalid";
+
+"Receipt" = "Receipt";
+"ReceiptDate" = "Receipt Date";
+"PaymentMethod" = "Payment Method";
+"Cash" = "Cash";
+"Card" = "Card";
+"BankTransfer" = "Bank Transfer";
+"Vendor" = "Vendor";
+"Project" = "Project";
+"Account" = "Account";
+"Currency" = "Currency";
+"CurrencyCode" = "Currency Code";
+
+"StartDate" = "Start Date";
+"EndDate" = "End Date";
+"DateFormat" = "MM/dd/yyyy";
+
+"Loading" = "Loading";
+"Error" = "Error";
+"CouldNotSaveExpense" = "Could not save expense";
+"ExpenseSaved" = "Expense saved";
+"ExpenseUpdated" = "Expense updated";
+"ExpenseDeleted" = "Expense deleted";
+"NoExpensesFound" = "No expenses found";
+
+"Refresh" = "Refresh";
+"Search" = "Search";
+"Filter" = "Filter";
+"All" = "All";
+
+"ExpenseSummary" = "Expense Summary";
+"MonthlyTotal" = "Monthly Total";
+
+"SelectCategory" = "Select Category";
+"SelectVendor" = "Select Vendor";
+"StartDateLabel" = "Start Date";
+"EndDateLabel" = "End Date";
+
+"Example" = "Example";

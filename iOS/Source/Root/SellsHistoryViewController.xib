@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17026" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="vc">
+  <dependencies>
+    <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17026"/>
+  </dependencies>
+  <scenes>
+    <scene sceneID="scene1">
+      <objects>
+        <viewController id="vc" customClass="SellsHistoryViewController" sceneMemberID="viewController">
+          <view key="view" id="view" userLabel="SellsHistoryView">
+            <rect x="0" y="0" width="600" height="700"/>
+            <subviews>
+              <textField id="txtSearchSellHistory" userLabel="txtSearchSellHistory" opaque="NO" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO">
+                <rect x="16" y="16" width="240" height="34"/>
+                <font key="font" size="13"/>
+                <placeholder string="Search Sell History"/>
+              </textField>
+
+              <button id="btnCancelSearch" opaque="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" title="Cancel" translatesAutoresizingMaskIntoConstraints="NO">
+                <rect x="264" y="16" width="90" height="34"/>
+              </button>
+
+              <button id="btnRefresh" opaque="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" title="Refresh" translatesAutoresizingMaskIntoConstraints="NO">
+                <rect x="368" y="16" width="90" height="34"/>
+              </button>
+
+              <label id="lblTotalItemResult" userLabel="lblTotalItemResult" text="Total: 0" translatesAutoresizingMaskIntoConstraints="NO">
+                <rect x="16" y="60" width="200" height="21"/>
+                <font key="font" size="14"/>
+              </label>
+
+              <tableView id="tableView" style="plain" translatesAutoresizingMaskIntoConstraints="NO" rowHeight="44" separatorStyle="default" dataSource="vc" delegate="vc">
+                <rect x="0" y="92" width="600" height="540"/>
+                <TableViewCell id="orderHistoryCell" reuseIdentifier="OrderHistoryCell" rowHeight="44" contentMode="scaleToFill" customClass="OrderHistoryCell">
+                  <contentView key="contentView"/>
+                  <textLabel key="textLabel" text="Sample"/>
+                </TableViewCell>
+              </tableView>
+            </subviews>
+            <constraints>
+              <constraint firstItem="txtSearchSellHistory" firstAttribute="leading" secondItem="view" secondAttribute="leading" constant="16" id="c1"/>
+              <constraint firstItem="txtSearchSellHistory" firstAttribute="top" secondItem="view" secondAttribute="top" constant="16" id="c2"/>
+              <constraint firstItem="txtSearchSellHistory" firstAttribute="trailing" secondItem="btnCancelSearch" secondAttribute="leading" constant="-8" id="c3"/>
+              <constraint firstItem="btnCancelSearch" firstAttribute="top" secondItem="view" secondAttribute="top" constant="16" id="c4"/>
+              <constraint firstItem="btnCancelSearch" firstAttribute="trailing" secondItem="btnRefresh" secondAttribute="leading" constant="-8" id="c5"/>
+              <constraint firstItem="btnRefresh" firstAttribute="top" secondItem="view" secondAttribute="top" constant="16" id="c6"/>
+              <constraint firstItem="btnRefresh" firstAttribute="trailing" secondItem="view" secondAttribute="trailing" constant="-16" id="c7"/>
+              <constraint firstItem="lblTotalItemResult" firstAttribute="leading" secondItem="view" secondAttribute="leading" constant="16" id="c8"/>
+              <constraint firstItem="lblTotalItemResult" firstAttribute="top" secondItem="txtSearchSellHistory" secondAttribute="bottom" constant="8" id="c9"/>
+              <constraint firstItem="tableView" firstAttribute="top" secondItem="lblTotalItemResult" secondAttribute="bottom" constant="8" id="c10"/>
+              <constraint firstItem="tableView" firstAttribute="leading" secondItem="view" secondAttribute="leading" constant="0" id="c11"/>
+              <constraint firstItem="tableView" firstAttribute="trailing" secondItem="view" secondAttribute="trailing" constant="0" id="c12"/>
+              <constraint firstItem="tableView" firstAttribute="bottom" secondItem="view" secondAttribute="bottom" constant="0" id="c13"/>
+            </constraints>
+          </view>
+          <connections>
+            <outlet property="tableView" destination="vc" id="conn1"/>
+            <outlet property="lblTotalItemResult" destination="vc" id="conn2"/>
+            <outlet property="txtSearchSellHistory" destination="vc" id="conn3"/>
+            <outlet property="btnCancelSearch" destination="vc" id="conn4"/>
+            <outlet property="btnRefresh" destination="vc" id="conn5"/>
+            <action selector="cancelSearch:" destination="vc" event="touchUpInside" id="conn6"/>
+            <action selector="refresh:" destination="vc" event="touchUpInside" id="conn7"/>
+          </connections>
+        </viewController>
+      </objects>
+    </scene>
+  </scenes>
+</document>

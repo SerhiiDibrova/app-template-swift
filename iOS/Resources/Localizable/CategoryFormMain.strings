@@ -1,0 +1,23 @@
+package com.company.app.localization
+
+/* Category Form Main - Titles */
+"CategoryFormMain_Title" = "Category Form";
+
+/* Category Form Main - Buttons */
+"CategoryFormMain_Add" = "Add";
+"CategoryFormMain_Edit" = "Edit";
+"CategoryFormMain_Save" = "Save";
+"CategoryFormMain_Cancel" = "Cancel";
+
+/* Category Form Main - Placeholders */
+"CategoryFormMain_NamePlaceholder" = "Enter category name";
+
+/* Category Form Main - Labels */
+"CategoryFormMain_NameLabel" = "Name";
+
+/* Category Form Main - Errors */
+"CategoryFormMain_ErrorGeneric" = "Something went wrong. Please try again.";
+"CategoryFormMain_ErrorNameEmpty" = "Name cannot be empty.";
+"CategoryFormMain_ErrorNameTooShort" = "Name is too short.";
+"CategoryFormMain_ErrorNameTooLong" = "Name is too long.";
+"CategoryFormMain_ErrorDuplicate" = "Category already exists.";

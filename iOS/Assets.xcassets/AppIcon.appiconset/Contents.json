@@ -1,0 +1,68 @@
+package main
+
+import (
+  "encoding/json"
+  "log"
+  "os"
+  "path/filepath"
+)
+
+type ImageItem struct {
+  Size     string `json:"size"`
+  Idiom    string `json:"idiom"`
+  Scale    string `json:"scale"`
+  Filename string `json:"filename"`
+}
+
+type Contents struct {
+  Images []ImageItem          `json:"images"`
+  Info   map[string]interface{} `json:"info"`
+}
+
+func main() {
+  images := []ImageItem{
+    {Size: "20x20", Idiom: "iphone", Scale: "2x", Filename: "icon-20@2x.png"},
+    {Size: "20x20", Idiom: "iphone", Scale: "3x", Filename: "icon-20@3x.png"},
+    {Size: "29x29", Idiom: "iphone", Scale: "1x", Filename: "icon-29.png"},
+    {Size: "29x29", Idiom: "iphone", Scale: "2x", Filename: "icon-29@2x.png"},
+    {Size: "29x29", Idiom: "iphone", Scale: "3x", Filename: "icon-29@3x.png"},
+    {Size: "40x40", Idiom: "iphone", Scale: "2x", Filename: "icon-40@2x.png"},
+    {Size: "40x40", Idiom: "iphone", Scale: "3x", Filename: "icon-40@3x.png"},
+    {Size: "60x60", Idiom: "iphone", Scale: "2x", Filename: "icon-60@2x.png"},
+    {Size: "60x60", Idiom: "iphone", Scale: "3x", Filename: "icon-60@3x.png"},
+    {Size: "20x20", Idiom: "ipad", Scale: "1x", Filename: "icon-20-ipad.png"},
+    {Size: "20x20", Idiom: "ipad", Scale: "2x", Filename: "icon-20-ipad@2x.png"},
+    {Size: "29x29", Idiom: "ipad", Scale: "1x", Filename: "icon-29-ipad.png"},
+    {Size: "29x29", Idiom: "ipad", Scale: "2x", Filename: "icon-29-ipad@2x.png"},
+    {Size: "40x40", Idiom: "ipad", Scale: "2x", Filename: "icon-40-ipad@2x.png"},
+    {Size: "76x76", Idiom: "ipad", Scale: "1x", Filename: "icon-76-ipad.png"},
+    {Size: "76x76", Idiom: "ipad", Scale: "2x", Filename: "icon-76-ipad@2x.png"},
+    {Size: "83.5x83.5", Idiom: "ipad", Scale: "2x", Filename: "icon-83.5-ipad@2x.png"},
+    {Size: "1024x1024", Idiom: "ios-marketing", Scale: "1x", Filename: "icon-1024.png"},
+  }
+
+  info := map[string]interface{}{
+    "version": 1,
+    "author":  "xcode",
+  }
+
+  contents := Contents{
+    Images: images,
+    Info:   info,
+  }
+
+  data, err := json.MarshalIndent(contents, "", "  ")
+  if err != nil {
+    log.Fatal(err)
+  }
+
+  dir := filepath.Join("iOS", "Assets.xcassets", "AppIcon.appiconset")
+  if err := os.MkdirAll(dir, 0755); err != nil {
+    log.Fatal(err)
+  }
+
+  path := filepath.Join(dir, "Contents.json")
+  if err := os.WriteFile(path, data, 0644); err != nil {
+    log.Fatal(err)
+  }
+}

@@ -1,0 +1,65 @@
+"appName" = "Acme Enterprise";
+
+"loading" = "Loading…";
+"pleaseWait" = "Please wait";
+
+"ok" = "OK";
+"cancel" = "Cancel";
+"next" = "Next";
+"back" = "Back";
+"done" = "Done";
+"save" = "Save";
+"edit" = "Edit";
+"delete" = "Delete";
+"confirm" = "Confirm";
+"yes" = "Yes";
+"no" = "No";
+
+"retry" = "Retry";
+
+"error.generic" = "Something went wrong. Please try again.";
+"error.network" = "Cannot connect to the server. Check your internet connection.";
+"error.invalidEmail" = "Please enter a valid email address.";
+"error.invalidCredentials" = "Incorrect username or password.";
+"error.requiredField" = "This field is required.";
+
+"signIn" = "Sign In";
+"signUp" = "Create Account";
+"forgotPassword" = "Forgot your password?";
+
+"username" = "Username";
+"password" = "Password";
+"email" = "Email";
+
+"username.placeholder" = "Enter username";
+"password.placeholder" = "Enter password";
+"email.placeholder" = "Enter email";
+
+"formLogin.title" = "Login";
+"formLogin.subtitle" = "Welcome back";
+
+"formLogin.button.signIn" = "Sign In";
+"formLogin.button.forgotPassword" = "Forgot password?";
+
+"formLogin.field.username" = "Username";
+"formLogin.field.password" = "Password";
+
+"accessibility.username" = "Username";
+"accessibility.password" = "Password";
+"accessibility.signInButton" = "Sign in";
+
+"home" = "Home";
+"settings" = "Settings";
+"profile" = "Profile";
+"help" = "Help";
+
+"alert.title" = "Attention";
+"alert.success" = "Success";
+"alert.failure" = "Error";
+
+"privacyPolicy" = "Privacy Policy";
+"termsOfService" = "Terms of Service";
+"agree" = "I agree";
+
+"optional" = "Optional";
+"required" = "Required";

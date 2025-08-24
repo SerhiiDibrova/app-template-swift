@@ -1,0 +1,40 @@
+package ios.asset.backupicon
+
+import UIKit
+
+final class FormSettingService {
+    static let shared = FormSettingService()
+    private init() {}
+
+    func createBackupButton(target: Any, action: Selector) -> UIButton {
+        let button = UIButton(type: .system)
+        let image = UIImage(named: "backup_icon")?.withRenderingMode(.alwaysTemplate)
+        button.setImage(image, for: .normal)
+        button.imageView?.contentMode = .scaleAspectFit
+
+        button.isAccessibilityElement = true
+        button.accessibilityLabel = "Backup settings"
+        button.accessibilityHint = "Performs a backup of your settings to the cloud"
+        button.accessibilityTraits = .button
+
+        button.tintColor = .white
+
+        button.setTitle(" Backup", for: .normal)
+        button.setTitleColor(.white, for: .normal)
+
+        button.addTarget(target, action: action, for: .touchUpInside)
+
+        button.contentHorizontalAlignment = .leading
+        button.titleEdgeInsets = UIEdgeInsets(top: 0, left: 8, bottom: 0, right: 0)
+        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 0)
+        button.adjustsImageWhenHighlighted = true
+
+        return button
+    }
+}
+
+final class FormSettingViewModel {
+    func makeBackupButton(target: Any, action: Selector) -> UIButton {
+        return FormSettingService.shared.createBackupButton(target: target, action: action)
+    }
+}

@@ -1,0 +1,42 @@
+package FormLoginViewXib
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17014" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" colorMatched="YES">
+  <dependencies>
+    <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17014"/>
+  </dependencies>
+  <objects>
+    <viewController id="VIEW_CONTROLLER" customClass="FormLoginViewController" sceneMemberID="viewController">
+      <view key="view" id="VIEW" userLabel="FormLoginView" contentMode="scaleToFill" clipsToBounds="YES" multipleTouchEnabled="YES">
+        <rect key="frame" x="0.0" y="0.0" width="360" height="520"/>
+        <subviews>
+          <stackView key="stackView" axis="vertical" spacing="12" alignment="fill" distribution="fill" translatesAutoresizingMaskIntoConstraints="NO" id="STACK" userLabel="FormLoginStack">
+            <rect key="frame" x="0" y="0" width="360" height="0"/>
+            <subviews>
+              <label id="LABEL_USER" text="USER_IDENTIFIER_LABEL" userLabel="User Identifier Label" translatesAutoresizingMaskIntoConstraints="NO"/>
+              <textField id="TEXT_USER" text="" placeholder="USER_IDENTIFIER_PLACEHOLDER" userLabel="User Identifier TextField" borderStyle="roundedRect" translatesAutoresizingMaskIntoConstraints="NO" accessibilityLabel="User Identifier field"/>
+              <label id="LABEL_PASSWORD" text="PASSWORD_LABEL" userLabel="Password Label" translatesAutoresizingMaskIntoConstraints="NO"/>
+              <textField id="TEXT_PASSWORD" text="" placeholder="PASSWORD_PLACEHOLDER" secureTextEntry="YES" userLabel="Password TextField" borderStyle="roundedRect" translatesAutoresizingMaskIntoConstraints="NO" accessibilityLabel="Password field"/>
+              <button id="BUTTON_LOGIN" title="FORM_LOGIN_BUTTON_TITLE" systemItem="none" userLabel="Login Button" translatesAutoresizingMaskIntoConstraints="NO" accessibilityLabel="Login button"/>
+              <label id="LABEL_FORGET" text="FORM_LOGIN_FORGET_PASSWORD" userLabel="Forget Password Label" userInteractionEnabled="YES" textColor="systemBlue" translatesAutoresizingMaskIntoConstraints="NO" accessibilityLabel="Forgot Password"/>
+            </subviews>
+          </stackView>
+        </subviews>
+        <constraints>
+          <constraint firstItem="STACK" firstAttribute="centerX" secondItem="VIEW" secondAttribute="centerX" id="C1"/>
+          <constraint firstItem="STACK" firstAttribute="centerY" secondItem="VIEW" secondAttribute="centerY" id="C2"/>
+          <constraint firstItem="STACK" firstAttribute="leading" secondItem="VIEW" secondAttribute="leading" constant="20" id="C3"/>
+          <constraint firstItem="STACK" firstAttribute="trailing" secondItem="VIEW" secondAttribute="trailing" constant="-20" id="C4"/>
+        </constraints>
+        <viewLayoutGuide key="safeArea" id="SAFE_AREA"/>
+      </view>
+    </viewController>
+
+    <connections>
+      <outlet property="userIdTextField" destination="TEXT_USER" id="C_USERID"/>
+      <outlet property="passwordTextField" destination="TEXT_PASSWORD" id="C_PASSWORD"/>
+      <outlet property="loginButton" destination="BUTTON_LOGIN" id="C_LOGIN"/>
+      <outlet property="forgetPasswordLabel" destination="LABEL_FORGET" id="C_FORGET"/>
+      <outlet property="view" destination="VIEW_CONTROLLER" id="C_VIEW"/>
+    </connections>
+  </objects>
+</document>

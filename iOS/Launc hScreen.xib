@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" encoding="UTF-8" id="DOCUMENT-1" userLabel="LaunchScreen">
+  <dependencies>
+    <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchTool" version="1536"/>
+  </dependencies>
+  <scenes>
+    <scene sceneID="SCENE-1" layoutGuid="LAYOUT-1">
+      <objects>
+        <view key="view" id="VIEW-ROOT" userLabel="LaunchScreenRootView">
+          <rect key="frame" x="0.0" y="0.0" width="600" height="600"/>
+          <color key="backgroundColor" systemColor="whiteColor"/>
+          <subviews>
+            <view key="view" id="BRANDING-VIEW" userLabel="BrandingView" translatesAutoresizingMaskIntoConstraints="NO" isAccessibilityElement="YES" accessibilityLabel="Launch branding">
+              <rect key="frame" x="240" y="240" width="120" height="120"/>
+              <color key="backgroundColor" systemColor="systemBlueColor"/>
+            </view>
+          </subviews>
+          <constraints>
+            <constraint firstItem="BRANDING-VIEW" firstAttribute="centerX" relation="equal" secondItem="VIEW-ROOT" secondAttribute="centerX" id="C1"/>
+            <constraint firstItem="BRANDING-VIEW" firstAttribute="centerY" relation="equal" secondItem="VIEW-ROOT" secondAttribute="centerY" id="C2"/>
+            <constraint firstItem="BRANDING-VIEW" firstAttribute="width" relation="equal" constant="120" id="C3"/>
+            <constraint firstItem="BRANDING-VIEW" firstAttribute="height" relation="equal" constant="120" id="C4"/>
+          </constraints>
+        </view>
+      </objects>
+    </scene>
+  </scenes>
+</document>

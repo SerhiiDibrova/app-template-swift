@@ -1,0 +1,78 @@
+import UIKit
+
+public struct BrandLogoAsset {
+
+    private static let cache = NSCache<NSString, UIImage>()
+
+    private static func cacheKey(for traitCollection: UITraitCollection) -> NSString {
+        let style = traitCollection.userInterfaceStyle
+        let scale = Int(UIScreen.main.scale)
+        return NSString(string: "BrandLogo_\(style.rawValue)_scale\(scale)")
+    }
+
+    public static func image(for traitCollection: UITraitCollection) -> UIImage {
+        let key = cacheKey(for: traitCollection)
+        if let cached = cache.object(forKey: key) {
+            return cached
+        }
+
+        let loaded = UIImage(named: "BrandLogo", in: nil, compatibleWith: traitCollection)
+        let sourceImage = loaded ?? placeholderImage()
+
+        let scale = UIScreen.main.scale
+        let targetSizePoints = CGSize(width: 128.0 / scale, height: 128.0 / scale)
+
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = scale
+        let renderer = UIGraphicsImageRenderer(size: targetSizePoints, format: format)
+
+        let finalImage = renderer.image { _ in
+            let baseSize = sourceImage.size
+            let widthRatio = targetSizePoints.width / baseSize.width
+            let heightRatio = targetSizePoints.height / baseSize.height
+            let scaleFactor = max(widthRatio, heightRatio)
+
+            let scaledSize = CGSize(width: baseSize.width * scaleFactor, height: baseSize.height * scaleFactor)
+            let origin = CGPoint(x: (targetSizePoints.width - scaledSize.width) / 2.0,
+                                 y: (targetSizePoints.height - scaledSize.height) / 2.0)
+
+            sourceImage.draw(in: CGRect(origin: origin, size: scaledSize))
+        }
+
+        cache.setObject(finalImage, forKey: key)
+        return finalImage
+    }
+
+    public static func bindToImageView(_ imageView: UIImageView) {
+        imageView.image = image(for: imageView.traitCollection)
+        imageView.contentMode = .scaleAspectFill
+        imageView.clipsToBounds = true
+    }
+
+    private static func placeholderImage() -> UIImage {
+        let scale = UIScreen.main.scale
+        let targetSizePoints = CGSize(width: 128.0 / scale, height: 128.0 / scale)
+
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = scale
+        let renderer = UIGraphicsImageRenderer(size: targetSizePoints, format: format)
+
+        let image = renderer.image { _ in
+            let rect = CGRect(origin: .zero, size: targetSizePoints)
+            UIColor(white: 0.92, alpha: 1.0).setFill()
+            UIRectFill(rect)
+
+            let crossColor = UIColor.darkGray
+            crossColor.setStroke()
+            let path = UIBezierPath()
+            path.lineWidth = max(1.0 / scale, 0.5)
+            path.move(to: CGPoint(x: 0, y: 0))
+            path.addLine(to: CGPoint(x: targetSizePoints.width, y: targetSizePoints.height))
+            path.move(to: CGPoint(x: targetSizePoints.width, y: 0))
+            path.addLine(to: CGPoint(x: 0, y: targetSizePoints.height))
+            path.stroke()
+        }
+
+        return image
+    }
+}

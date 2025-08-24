@@ -1,0 +1,37 @@
+package com.example.ios.launch
+
+import kotlin.test.Test
+import kotlin.test.assertTrue
+
+object LaunchAssets {
+    const val LAUNCH_STORYBOARD_NAME = "LaunchScreen"
+    const val LAUNCH_ASSET_CATALOG_NAME = "LaunchAssets"
+
+    private const val EXPECTED_STORYBOARD_NAME = "LaunchScreen"
+    private const val EXPECTED_ASSET_CATALOG_NAME = "LaunchAssets"
+
+    fun verifyIntegrity(): Boolean {
+        val storyboardOk = LAUNCH_STORYBOARD_NAME.isNotEmpty() && LAUNCH_STORYBOARD_NAME == EXPECTED_STORYBOARD_NAME
+        val assetOk = LAUNCH_ASSET_CATALOG_NAME.isNotEmpty() && LAUNCH_ASSET_CATALOG_NAME == EXPECTED_ASSET_CATALOG_NAME
+        return storyboardOk && assetOk
+    }
+
+    fun ensureIntegrity() {
+        require(LAUNCH_STORYBOARD_NAME.isNotEmpty()) { "LAUNCH_STORYBOARD_NAME must not be empty" }
+        require(LAUNCH_ASSET_CATALOG_NAME.isNotEmpty()) { "LAUNCH_ASSET_CATALOG_NAME must not be empty" }
+        require(LAUNCH_STORYBOARD_NAME == EXPECTED_STORYBOARD_NAME) { "LAUNCH_STORYBOARD_NAME mismatch with design" }
+        require(LAUNCH_ASSET_CATALOG_NAME == EXPECTED_ASSET_CATALOG_NAME) { "LAUNCH_ASSET_CATALOG_NAME mismatch with design" }
+    }
+}
+
+class LaunchAssetsTest {
+    @Test
+    fun integrityIsValid() {
+        assertTrue(LaunchAssets.verifyIntegrity(), "Launch assets should match the design constants.")
+    }
+
+    @Test
+    fun integrityDesignIsEnforced() {
+        LaunchAssets.ensureIntegrity()
+    }
+}
