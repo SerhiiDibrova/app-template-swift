@@ -1,0 +1,149 @@
+package com.localization
+import Foundation
+#if canImport(UIKit)
+import UIKit
+#endif
+
+final class LocalizationManager {
+    static let shared = LocalizationManager()
+    static let didChangeNotification = Notification.Name("LocalizationDidChange")
+
+    private var strings: [String: String] = [:]
+    private(set) var currentLanguage: String
+
+    private init() {
+        if let lang = Locale.preferredLanguages.first {
+            let code = Locale(identifier: lang).languageCode ?? "en"
+            self.currentLanguage = code
+        } else {
+            self.currentLanguage = "en"
+        }
+        loadStrings(for: currentLanguage)
+        NotificationCenter.default.addObserver(self, selector: #selector(systemLocaleChanged), name: NSLocale.currentLocaleDidChangeNotification, object: nil)
+    }
+
+    deinit {
+        NotificationCenter.default.removeObserver(self)
+    }
+
+    private func loadStrings(for languageCode: String) {
+        var loaded: [String: String] = [:]
+
+        // Try both Resources.strings and Localizable.strings
+        let candidateFiles = ["Resources.strings", "Localizable.strings"]
+
+        // Attempt to load from language-specific lproj
+        if let path = stringsPath(for: languageCode, files: candidateFiles) {
+            if let dict = NSDictionary(contentsOfFile: path) as? [String: String] {
+                loaded = dict
+            }
+        }
+
+        // Fallback to English if nothing loaded
+        if loaded.isEmpty, let path = stringsPath(for: "en", files: candidateFiles) {
+            if let dict = NSDictionary(contentsOfFile: path) as? [String: String] {
+                loaded = dict
+            }
+        }
+
+        // Final fallback to a root Resources/Localizable strings if present
+        if loaded.isEmpty,
+           let rootPath = rootStringsPath(files: candidateFiles),
+           let dict = NSDictionary(contentsOfFile: rootPath) as? [String: String] {
+            loaded = dict
+        }
+
+        self.strings = loaded
+        self.currentLanguage = languageCode
+    }
+
+    private func stringsPath(for languageCode: String, files: [String]) -> String? {
+        // Try language-specific lproj directory
+        if let langPath = Bundle.main.path(forResource: languageCode, ofType: "lproj") {
+            for fileName in files {
+                let candidate = (langPath as NSString).appendingPathComponent(fileName)
+                if FileManager.default.fileExists(atPath: candidate) {
+                    return candidate
+                }
+            }
+        }
+        // Try base.lproj as fallback
+        if let basePath = Bundle.main.path(forResource: "Base", ofType: "lproj") {
+            for fileName in files {
+                let candidate = (basePath as NSString).appendingPathComponent(fileName)
+                if FileManager.default.fileExists(atPath: candidate) {
+                    return candidate
+                }
+            }
+        }
+        return nil
+    }
+
+    private func rootStringsPath(files: [String]) -> String? {
+        // Look for Resources.strings or Localizable.strings in the app bundle root
+        for fileName in files {
+            if let root = Bundle.main.path(forResource: fileName.replacingOccurrences(of: ".strings", with: ""), ofType: "strings") {
+                // The above path might not be valid; try direct file path checks
+                let direct = (root as NSString).appendingPathComponent("")
+                if FileManager.default.fileExists(atPath: root) {
+                    return root
+                }
+            }
+        }
+        // Direct root checks (less likely)
+        for fileName in files {
+            if let rootPath = Bundle.main.path(forResource: fileName, ofType: nil) {
+                if FileManager.default.fileExists(atPath: rootPath) {
+                    return rootPath
+                }
+            }
+        }
+        return nil
+    }
+
+    @objc private func systemLocaleChanged() {
+        let lang = Locale.current.languageCode ?? "en"
+        if lang != self.currentLanguage {
+            loadStrings(for: lang)
+            NotificationCenter.default.post(name: LocalizationManager.didChangeNotification, object: nil)
+        }
+    }
+
+    func localizedString(forKey key: String) -> String {
+        return strings[key] ?? key
+    }
+
+    func updateLanguage(to languageCode: String) {
+        if languageCode != currentLanguage {
+            loadStrings(for: languageCode)
+            NotificationCenter.default.post(name: LocalizationManager.didChangeNotification, object: nil)
+        }
+    }
+}
+
+// Convenience extension
+extension String {
+    func localized() -> String {
+        return LocalizationManager.shared.localizedString(forKey: self)
+    }
+}
+
+#if canImport(UIKit)
+extension UILabel {
+    func bindLocalized(textForKey key: String) {
+        self.text = key.localized()
+        NotificationCenter.default.addObserver(forName: LocalizationManager.didChangeNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.text = key.localized()
+        }
+    }
+}
+
+extension UIButton {
+    func bindLocalizedTitle(forKey key: String, for state: UIControl.State = .normal) {
+        self.setTitle(key.localized(), for: state)
+        NotificationCenter.default.addObserver(forName: LocalizationManager.didChangeNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.setTitle(key.localized(), for: state)
+        }
+    }
+}
+#endif

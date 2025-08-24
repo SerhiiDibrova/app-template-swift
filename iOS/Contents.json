@@ -1,0 +1,69 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+)
+
+type ImageEntry struct {
+	Size     string `json:"size"`
+	Idiom    string `json:"idiom"`
+	Scale    string `json:"scale"`
+	Filename string `json:"filename,omitempty"`
+}
+
+type Info struct {
+	Version int    `json:"version"`
+	Author  string `json:"author"`
+}
+
+type Contents struct {
+	Images []ImageEntry `json:"images"`
+	Info   Info         `json:"info"`
+}
+
+func main() {
+	images := []ImageEntry{
+		{Size: "20x20", Idiom: "iphone", Scale: "2x", Filename: "Icon-20@2x.png"},
+		{Size: "20x20", Idiom: "iphone", Scale: "3x", Filename: "Icon-20@3x.png"},
+		{Size: "29x29", Idiom: "iphone", Scale: "2x", Filename: "Icon-29@2x.png"},
+		{Size: "29x29", Idiom: "iphone", Scale: "3x", Filename: "Icon-29@3x.png"},
+		{Size: "40x40", Idiom: "iphone", Scale: "2x", Filename: "Icon-40@2x.png"},
+		{Size: "40x40", Idiom: "iphone", Scale: "3x", Filename: "Icon-40@3x.png"},
+		{Size: "60x60", Idiom: "iphone", Scale: "2x", Filename: "Icon-60@2x.png"},
+		{Size: "60x60", Idiom: "iphone", Scale: "3x", Filename: "Icon-60@3x.png"},
+		{Size: "76x76", Idiom: "ipad", Scale: "1x", Filename: "Icon-76.png"},
+		{Size: "76x76", Idiom: "ipad", Scale: "2x", Filename: "Icon-76@2x.png"},
+		{Size: "83.5x83.5", Idiom: "ipad", Scale: "2x", Filename: "Icon-83.5@2x.png"},
+		{Size: "1024x1024", Idiom: "ios-marketing", Scale: "1x", Filename: "Icon-1024.png"},
+	}
+
+	contents := Contents{
+		Images: images,
+		Info: Info{
+			Version: 1,
+			Author:  "xcode",
+		},
+	}
+
+	data, err := json.MarshalIndent(contents, "", "  ")
+	if err != nil {
+		panic(err)
+	}
+
+	path := filepath.Join("Assets.xcassets", "AppIcon.appiconset")
+	err = os.MkdirAll(path, 0755)
+	if err != nil {
+		panic(err)
+	}
+
+	file := filepath.Join(path, "Contents.json")
+	err = os.WriteFile(file, data, 0644)
+	if err != nil {
+		panic(err)
+	}
+
+	fmt.Println("Assets.xcassets/AppIcon.appiconset/Contents.json generated successfully.")
+}

@@ -1,0 +1,72 @@
+import Foundation
+
+public final class LocalizationManager {
+
+    public static let shared = LocalizationManager()
+
+    private var languageOverride: String?
+    private var bundlesCache: [String: Bundle] = [:]
+
+    private init() {}
+
+    private func bundle(for language: String) -> Bundle {
+        if language.isEmpty { return Bundle.main }
+        if let cached = bundlesCache[language] { return cached }
+
+        let lowercased = language.lowercased()
+        if lowercased == "en" {
+            bundlesCache[language] = Bundle.main
+            return Bundle.main
+        }
+
+        if let path = Bundle.main.path(forResource: language, ofType: "lproj"), let b = Bundle(path: path) {
+            bundlesCache[language] = b
+            return b
+        }
+
+        let code = language.split(separator: "-").first.map(String.init) ?? ""
+        if !code.isEmpty, let path = Bundle.main.path(forResource: code, ofType: "lproj"), let b = Bundle(path: path) {
+            bundlesCache[language] = b
+            return b
+        }
+
+        bundlesCache[language] = Bundle.main
+        return Bundle.main
+    }
+
+    public func setLanguage(_ languageCode: String) {
+        languageOverride = languageCode
+        bundlesCache.removeAll()
+    }
+
+    public func localizedString(forKey key: String, table: String? = nil, language: String? = nil) -> String {
+        let targetLanguage = language ?? languageOverride ?? Locale.preferredLanguages.first ?? "en"
+        let bundle = self.bundle(for: targetLanguage)
+
+        var localized = bundle.localizedString(forKey: key, value: nil, table: table)
+
+        if localized == key, targetLanguage.lowercased() != "en" {
+            let enBundle = self.bundle(for: "en")
+            let enLocalized = enBundle.localizedString(forKey: key, value: nil, table: table)
+            if enLocalized != key {
+                localized = enLocalized
+            }
+        }
+
+        if localized == key {
+            return key
+        }
+
+        return localized
+    }
+
+    public static func L(_ key: String, table: String? = nil, language: String? = nil) -> String {
+        return LocalizationManager.shared.localizedString(forKey: key, table: table, language: language)
+    }
+}
+
+public extension String {
+    func localized(table: String? = nil, language: String? = nil) -> String {
+        return LocalizationManager.L(self, table: table, language: language)
+    }
+}

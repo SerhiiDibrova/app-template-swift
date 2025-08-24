@@ -1,0 +1,13 @@
+"FormLogin.title" = "Sign In";
+"FormLogin.usernameLabel" = "Username";
+"FormLogin.passwordLabel" = "Password";
+"FormLogin.usernamePlaceholder" = "Enter your username";
+"FormLogin.passwordPlaceholder" = "Enter your password";
+"FormLogin.rememberMeLabel" = "Remember Me";
+"FormLogin.forgotPasswordLabel" = "Forgot Password?";
+"FormLogin.emptyUsernameError" = "Please enter your username.";
+"FormLogin.emptyPasswordError" = "Please enter your password.";
+"FormLogin.invalidCredentialsError" = "Invalid username or password.";
+"FormLogin.genericError" = "An error occurred. Please try again.";
+"FormLogin.loginButtonLabel" = "Log In";
+"FormLogin.appName" = "MyApp";

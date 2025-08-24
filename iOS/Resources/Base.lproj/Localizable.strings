@@ -1,0 +1,53 @@
+"App.Name" = "MyApp";
+"Shell.Back" = "Back";
+"Shell.Next" = "Next";
+"Shell.Previous" = "Previous";
+"Shell.Cancel" = "Cancel";
+"Shell.Save" = "Save";
+"Shell.Edit" = "Edit";
+"Shell.Delete" = "Delete";
+"Shell.Done" = "Done";
+"Shell.OK" = "OK";
+"Shell.Yes" = "Yes";
+"Shell.No" = "No";
+"Shell.Search" = "Search";
+"Shell.Refresh" = "Refresh";
+"Shell.Close" = "Close";
+"Shell.Loading" = "Loading...";
+
+"Error.Generic" = "Something went wrong. Please try again.";
+
+"Validation.Required" = "This field is required.";
+"Validation.InvalidEmail" = "Please enter a valid email address.";
+"Validation.MinLength" = "Minimum length is %d characters.";
+"Validation.MaxLength" = "Maximum length is %d characters.";
+
+"Placeholder.Search" = "Search...";
+
+"FormMainCategory.Screen.Title" = "Main Category";
+"FormMainCategory.Toolbar.AddButton" = "Add";
+"FormMainCategory.Toolbar.SaveButton" = "Save";
+"FormMainCategory.Toolbar.EditButton" = "Edit";
+"FormMainCategory.Toolbar.DeleteButton" = "Delete";
+"FormMainCategory.Field.Name.Label" = "Name";
+"FormMainCategory.Field.Name.Placeholder" = "Enter name";
+"FormMainCategory.Field.Description.Label" = "Description";
+"FormMainCategory.Field.Description.Placeholder" = "Enter description";
+"FormMainCategory.Field.Parent.Label" = "Parent Category";
+"FormMainCategory.Field.Parent.Placeholder" = "Select parent category";
+"FormMainCategory.Field.Color.Label" = "Color";
+"FormMainCategory.Field.Color.Placeholder" = "Choose color";
+"FormMainCategory.Validation.Name.Required" = "Name is required.";
+"FormMainCategory.Validation.Name.Length" = "Name must be between 2 and 50 characters.";
+"FormMainCategory.Validation.Description.Length" = "Description cannot exceed 200 characters.";
+"FormMainCategory.Validation.Color.Required" = "Please select a color.";
+"FormMainCategory.Success" = "Main category saved successfully.";
+"FormMainCategory.Error" = "Unable to save main category.";
+"FormMainCategory.Info" = "Tip: You can reorder categories by dragging.";
+"FormMainCategory.EmptyState" = "No main categories found.";
+
+"KPI.Title" = "Key Performance Indicators";
+"KPI.Subtitle" = "Overview of current performance";
+"KPI.Header.Total" = "Total";
+"KPI.Header.RealTime" = "Real-time";
+"KPI.Header.Conversions" = "Conversions";

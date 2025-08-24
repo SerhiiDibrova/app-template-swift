@@ -1,0 +1,118 @@
+package com.example.restoreicon
+import UIKit
+
+public final class RestoreIconFactory {
+    public static func iconImage(size: CGSize, color: UIColor) -> UIImage {
+        if let assetImage = UIImage(named: "restore_icon") {
+            let resized = resizeImage(image: assetImage, targetSize: size)
+            return resized.withRenderingMode(.alwaysTemplate)
+        } else {
+            return drawFallbackIcon(size: size, color: color)
+        }
+    }
+
+    private static func resizeImage(image: UIImage, targetSize: CGSize) -> UIImage {
+        if image.size == targetSize {
+            return image
+        }
+        let renderer = UIGraphicsImageRenderer(size: targetSize)
+        return renderer.image { _ in
+            image.draw(in: CGRect(origin: .zero, size: targetSize))
+        }
+    }
+
+    private static func drawFallbackIcon(size: CGSize, color: UIColor) -> UIImage {
+        let renderer = UIGraphicsImageRenderer(size: size)
+        let img = renderer.image { _ in
+            let ctxColor = color
+            ctxColor.setStroke()
+            ctxColor.setFill()
+            
+            let lineW = max(2.0, min(size.width, size.height) * 0.08)
+            let radius = min(size.width, size.height) * 0.38
+            let center = CGPoint(x: size.width / 2.0, y: size.height / 2.0)
+            let startAngle = -CGFloat.pi * 0.75
+            let endAngle = -CGFloat.pi * 0.25
+            let arcPath = UIBezierPath(arcCenter: center, radius: radius, startAngle: startAngle, endAngle: endAngle, clockwise: true)
+            arcPath.lineWidth = lineW
+            arcPath.lineCapStyle = .round
+            arcPath.stroke()
+            
+            // Arrow at arc end
+            let endPoint = CGPoint(x: center.x + radius * cos(endAngle), y: center.y + radius * sin(endAngle))
+            let arrowLen = radius * 0.28
+            let leftPoint = CGPoint(x: endPoint.x + cos(endAngle - .pi / 2) * arrowLen, y: endPoint.y + sin(endAngle - .pi / 2) * arrowLen)
+            let rightPoint = CGPoint(x: endPoint.x + cos(endAngle + .pi / 2) * arrowLen, y: endPoint.y + sin(endAngle + .pi / 2) * arrowLen)
+            let arrowPath = UIBezierPath()
+            arrowPath.move(to: endPoint)
+            arrowPath.addLine(to: leftPoint)
+            arrowPath.move(to: endPoint)
+            arrowPath.addLine(to: rightPoint)
+            arrowPath.lineWidth = lineW
+            arrowPath.stroke()
+            
+            // Center dot
+            let dotR = max(1.5, min(size.width, size.height) * 0.05)
+            let dotRect = CGRect(x: center.x - dotR, y: center.y - dotR, width: dotR * 2, height: dotR * 2)
+            let dotPath = UIBezierPath(ovalIn: dotRect)
+            dotPath.fill()
+        }
+        return img
+    }
+
+    public static func configureRestoreButton(_ button: UIButton, size: CGSize, color: UIColor, accessibilityLabel: String = NSLocalizedString("Restore", comment: "Accessibility label for Restore button")) {
+        let image = iconImage(size: size, color: color)
+        button.setImage(image, for: .normal)
+        button.tintColor = color
+        button.imageView?.contentMode = .scaleAspectFit
+        button.contentHorizontalAlignment = .leading
+        button.accessibilityLabel = accessibilityLabel
+        button.accessibilityTraits = .button
+    }
+}
+
+// ViewModel for wiring into FormSettingViewController
+public final class FormSettingViewModel {
+    public init() {}
+
+    public func configureRestoreButton(_ button: UIButton) {
+        let size = CGSize(width: 24, height: 24)
+        let color = UIColor.systemBlue
+        let label = NSLocalizedString("Restore", comment: "Accessibility label for Restore button")
+        RestoreIconFactory.configureRestoreButton(button, size: size, color: color, accessibilityLabel: label)
+    }
+}
+
+// Example ViewController wiring
+final class FormSettingViewController: UIViewController {
+    private let viewModel = FormSettingViewModel()
+    private lazy var restoreButton: UIButton = {
+        let b = UIButton(type: .system)
+        b.translatesAutoresizingMaskIntoConstraints = false
+        return b
+    }()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .systemBackground
+        view.addSubview(restoreButton)
+
+        // Simple layout: place button at top-left with padding
+        NSLayoutConstraint.activate([
+            restoreButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+            restoreButton.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 16),
+            restoreButton.widthAnchor.constraint(equalToConstant: 120),
+            restoreButton.heightAnchor.constraint(equalToConstant: 40)
+        ])
+
+        viewModel.configureRestoreButton(restoreButton)
+        // Optional: Action hookup
+        restoreButton.addTarget(self, action: #selector(restoreTapped), for: .touchUpInside)
+    }
+
+    @objc private func restoreTapped() {
+        // Implement restore action wiring here
+        // This is a placeholder to demonstrate integration
+        print("Restore button tapped")
+    }
+}

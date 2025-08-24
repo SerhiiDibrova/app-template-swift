@@ -1,0 +1,20 @@
+package
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouchLaunchScreen" version="1.0" toolsVersion="18123" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES">
+  <dependencies>
+    <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18123"/>
+    <capability name="Safe area layout guides" min="9.0"/>
+  </dependencies>
+  <scenes>
+    <scene sceneID="SCE-LaunchScreen" lastUpdated="2025-08-23T00:00:00Z" orientation="portrait">
+      <objects>
+        <viewController id="VC-LaunchScreen" sceneMemberID="viewController">
+          <view key="view" id="VIEW-LaunchScreen" userLabel="Launch Screen">
+            <rect key="frame" x="0.0" y="0.0" width="600" height="600"/>
+            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1"/>
+          </view>
+        </viewController>
+      </objects>
+    </scene>
+  </scenes>
+</document>

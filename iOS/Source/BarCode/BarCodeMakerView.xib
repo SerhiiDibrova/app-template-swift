@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="13125" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES">
+  <dependencies>
+  </dependencies>
+  <objects>
+    <placeholder key="IBFilesOwner" id="FILE_OWNER" customClass="BarCodeMakerViewController" customModule="BarCode"/>
+    <view key="view" id="RootView">
+      <rect key="frame" x="0" y="0" width="600" height="600"/>
+      <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="sRGB"/>
+      <constraints>
+        <constraint firstAttribute="leading" secondItem="RootView" secondAttribute="leading" constant="0" id="c1"/>
+        <constraint firstAttribute="trailing" secondItem="RootView" secondAttribute="trailing" constant="0" id="c2"/>
+        <constraint firstAttribute="top" secondItem="RootView" secondAttribute="top" constant="0" id="c3"/>
+        <constraint firstAttribute="bottom" secondItem="RootView" secondAttribute="bottom" constant="0" id="c4"/>
+      </constraints>
+    </view>
+    <connections>
+      <outlet property="view" destination="RootView" id="VIEW_CONN"/>
+    </connections>
+  </objects>
+</document>

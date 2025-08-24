@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouchStoryboard" version="3.0" toolsVersion="18012" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES">
+  <dependencies>
+    <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18012"/>
+    <capability name="Safe Area" minVersion="11.0"/>
+  </dependencies>
+  <scenes>
+    <scene sceneID="scene-LaunchScreen" initialViewController="vc">
+      <objects>
+        <viewController id="vc" sceneMemberID="viewController">
+          <view key="view" id="view">
+            <subviews>
+              <imageView id="logo" userLabel="LaunchLogo" translatesAutoresizingMaskIntoConstraints="NO" image="LaunchLogo" contentMode="scaleAspectFit"/>
+              <label id="brand" userLabel="Brand" text="MyApp" textColor="default" fontDescription="system 17" lineBreakMode="headIndent" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO"/>
+            </subviews>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+              <constraint id="c_logo_centerX" firstItem="logo" firstAttribute="centerX" secondItem="safeArea" secondAttribute="centerX" relation="equal" constant="0"/>
+              <constraint id="c_logo_centerY" firstItem="logo" firstAttribute="centerY" secondItem="safeArea" secondAttribute="centerY" relation="equal" constant="0"/>
+              <constraint id="c_logo_width" firstItem="logo" firstAttribute="width" secondItem="nil" secondAttribute="notAnAttribute" relation="equal" constant="120"/>
+              <constraint id="c_logo_height" firstItem="logo" firstAttribute="height" secondItem="nil" secondAttribute="notAnAttribute" relation="equal" constant="120"/>
+              <constraint id="c_brand_centerX" firstItem="brand" firstAttribute="centerX" secondItem="safeArea" secondAttribute="centerX" relation="equal" constant="0"/>
+              <constraint id="c_brand_top" firstItem="brand" firstAttribute="top" secondItem="logo" secondAttribute="bottom" relation="equal" constant="16"/>
+            </constraints>
+          </view>
+        </viewController>
+      </objects>
+    </scene>
+  </scenes>
+</document>
