@@ -1,0 +1,438 @@
+import Foundation
+import UIKit
+
+struct Product: Identifiable, Codable {
+    var id: String?
+    var name: String
+    var description: String?
+    var price: Double
+    var available: Bool
+    var createdAt: Date?
+    var updatedAt: Date?
+
+    var isValid: Bool {
+        !name.trimmingCharacters(in: .whitespaces).isEmpty && price >= 0
+    }
+
+    static func empty() -> Product {
+        Product(id: nil, name: "", description: nil, price: 0, available: true, createdAt: nil, updatedAt: nil)
+    }
+
+    func priceString(locale: Locale = Locale.current) -> String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .currency
+        formatter.locale = locale
+        return formatter.string(from: NSNumber(value: price)) ?? "$0.00"
+    }
+}
+
+protocol ProductFetcher {
+    func fetchList() async throws -> [Product]
+    func fetchDetail(id: String) async throws -> Product
+    func save(_ product: Product) async throws -> Product
+    func delete(_ id: String) async throws
+}
+
+class MockProductFetcher: ProductFetcher {
+    private var storage: [String: Product] = [:]
+    private var idCounter: Int = 1
+
+    init(seed: [Product] = []) {
+        for p in seed {
+            var copy = p
+            if copy.id == nil {
+                copy.id = UUID().uuidString
+            }
+            storage[copy.id!] = copy
+        }
+    }
+
+    func fetchList() async throws -> [Product] {
+        Array(storage.values)
+    }
+
+    func fetchDetail(id: String) async throws -> Product {
+        if let p = storage[id] {
+            return p
+        } else {
+            throw NSError(domain: "MockProductFetcher", code: 404, userInfo: [NSLocalizedDescriptionKey: "Not found"])
+        }
+    }
+
+    func save(_ product: Product) async throws -> Product {
+        var toSave = product
+        if toSave.id == nil {
+            toSave.id = "\(idCounter)"
+            idCounter += 1
+        }
+        storage[toSave.id!] = toSave
+        return toSave
+    }
+
+    func delete(_ id: String) async throws {
+        storage.removeValue(forKey: id)
+    }
+}
+
+protocol ProductListDelegate: AnyObject {
+    func didRequestEdit(product: Product)
+    func didRequestNewProduct()
+    func didDeleteProduct(_ product: Product)
+}
+
+protocol ProductEditorDelegate: AnyObject {
+    func didSaveProduct(_ product: Product)
+    func didCancelEditing()
+    func didDeleteProduct(_ product: Product)
+}
+
+class ProductListController: UIViewController, UITableViewDataSource, UITableViewDelegate {
+    var fetcher: ProductFetcher!
+    var products: [Product] = [] {
+        didSet { tableView.reloadData() }
+    }
+    weak var delegate: ProductListDelegate?
+
+    private let tableView = UITableView(frame: .zero, style: .plain)
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .systemBackground
+        title = "Products"
+
+        navigationItem.rightBarButtonItem = UIBarButtonItem(barButtonSystemItem: .add, target: self, action: #selector(newProduct))
+        setupTableView()
+        Task { await refreshList() }
+    }
+
+    private func setupTableView() {
+        tableView.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(tableView)
+
+        tableView.dataSource = self
+        tableView.delegate = self
+        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "ProductCell")
+
+        NSLayoutConstraint.activate([
+            tableView.topAnchor.constraint(equalTo: view.topAnchor),
+            tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+        ])
+    }
+
+    @objc private func newProduct() {
+        delegate?.didRequestNewProduct()
+    }
+
+    // Public
+    func refreshList() async {
+        do {
+            let items = try await fetcher.fetchList()
+            await MainActor.run {
+                self.products = items
+            }
+        } catch {
+            // Ignore in demo
+        }
+    }
+
+    // UITableViewDataSource
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        products.count
+    }
+
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let p = products[indexPath.row]
+        let cell = tableView.dequeueReusableCell(withIdentifier: "ProductCell", for: indexPath)
+        cell.textLabel?.text = p.name
+        return cell
+    }
+
+    // UITableViewDelegate
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let p = products[indexPath.row]
+        delegate?.didRequestEdit(product: p)
+        tableView.deselectRow(at: indexPath, animated: true)
+    }
+}
+
+class ProductEditorController: UIViewController {
+    var fetcher: ProductFetcher!
+    var product: Product = Product.empty() {
+        didSet { updateUIFromProduct() }
+    }
+    weak var delegate: ProductEditorDelegate?
+
+    private let scrollView = UIScrollView()
+    private let contentView = UIView()
+
+    private let nameField = UITextField()
+    private let descriptionField = UITextView()
+    private let priceField = UITextField()
+    private let availableSwitch = UISwitch()
+    private let availableLabel = UILabel()
+
+    private let saveButton = UIButton(type: .system)
+    private let cancelButton = UIButton(type: .system)
+    private let deleteButton = UIButton(type: .system)
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .systemBackground
+        title = "Editor"
+
+        setupUI()
+        updateUIFromProduct()
+    }
+
+    func configureWithProduct(_ p: Product) {
+        self.product = p
+    }
+
+    private func setupUI() {
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        contentView.translatesAutoresizingMaskIntoConstraints = false
+
+        view.addSubview(scrollView)
+        scrollView.addSubview(contentView)
+
+        nameField.borderStyle = .roundedRect
+        priceField.borderStyle = .roundedRect
+        priceField.keyboardType = .decimalPad
+
+        descriptionField.layer.borderColor = UIColor.systemGray4.cgColor
+        descriptionField.layer.borderWidth = 1
+        descriptionField.layer.cornerRadius = 6
+        descriptionField.isEditable = true
+        descriptionField.heightAnchor.constraint(equalToConstant: 100).isActive = true
+
+        availableLabel.text = "Available"
+
+        saveButton.setTitle("Save", for: .normal)
+        cancelButton.setTitle("Cancel", for: .normal)
+        deleteButton.setTitle("Delete", for: .normal)
+
+        saveButton.addTarget(self, action: #selector(saveTapped), for: .touchUpInside)
+        cancelButton.addTarget(self, action: #selector(cancelTapped), for: .touchUpInside)
+        deleteButton.addTarget(self, action: #selector(deleteTapped), for: .touchUpInside)
+
+        nameField.placeholder = "Name"
+        priceField.placeholder = "Price"
+
+        // Layout
+        let stack = UIStackView(arrangedSubviews: [
+            nameField,
+            priceField,
+            descriptionField,
+            UIStackView(arrangedSubviews: [availableLabel, availableSwitch]),
+            UIStackView(arrangedSubviews: [saveButton, cancelButton, deleteButton])
+        ])
+        stack.axis = .vertical
+        stack.spacing = 12
+        stack.translatesAutoresizingMaskIntoConstraints = false
+
+        contentView.addSubview(stack)
+        NSLayoutConstraint.activate([
+            scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+
+            contentView.widthAnchor.constraint(equalTo: scrollView.widthAnchor),
+            contentView.topAnchor.constraint(equalTo: scrollView.topAnchor),
+            contentView.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor),
+            contentView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor),
+            contentView.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor),
+
+            stack.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 16),
+            stack.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
+            stack.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
+            stack.bottomAnchor.constraint(lessThanOrEqualTo: contentView.bottomAnchor, constant: -16)
+        ])
+    }
+
+    private func updateUIFromProduct() {
+        nameField.text = product.name
+        descriptionField.text = product.description ?? ""
+        priceField.text = String(product.price)
+        availableSwitch.isOn = product.available
+    }
+
+    @objc private func saveTapped() {
+        guard let nameText = nameField.text, !nameText.trimmingCharacters(in: .whitespaces).isEmpty else { return }
+        let descriptionText = descriptionField.text
+        let priceValue = Double(priceField.text ?? "") ?? 0.0
+        let updated = Product(id: product.id, name: nameText, description: descriptionText, price: priceValue, available: availableSwitch.isOn, createdAt: product.createdAt, updatedAt: nil)
+
+        guard updated.isValid else { return }
+        Task {
+            do {
+                let saved = try await fetcher.save(updated)
+                await MainActor.run {
+                    self.product = saved
+                    self.delegate?.didSaveProduct(saved)
+                }
+            } catch {
+                // ignore for demo
+            }
+        }
+    }
+
+    @objc private func cancelTapped() {
+        delegate?.didCancelEditing()
+    }
+
+    @objc private func deleteTapped() {
+        guard let id = product.id else { return }
+        Task {
+            do {
+                try await fetcher.delete(id)
+                await MainActor.run {
+                    delegate?.didDeleteProduct(product)
+                }
+            } catch {
+                // ignore
+            }
+        }
+    }
+}
+
+protocol EditorPresentable {
+    func presentEditor(_ editor: UIViewController, animated: Bool)
+    func dismissEditor(animated: Bool)
+}
+
+class RootSplitViewController: UIViewController, ProductListDelegate, ProductEditorDelegate {
+    private let fetcher: ProductFetcher
+    private let listController: ProductListController
+    private let editorController: ProductEditorController
+
+    private let splitViewController = UISplitViewController(style: .doubleColumn)
+
+    private var listNav: UINavigationController {
+        return UINavigationController(rootViewController: listController)
+    }
+    private var editorNav: UINavigationController {
+        return UINavigationController(rootViewController: editorController)
+    }
+
+    init(fetcher: ProductFetcher) {
+        self.fetcher = fetcher
+        self.listController = ProductListController()
+        self.editorController = ProductEditorController()
+        super.init(nibName: nil, bundle: nil)
+        self.listController.fetcher = fetcher
+        self.editorController.fetcher = fetcher
+        self.listController.delegate = self
+        self.editorController.delegate = self
+        self.editorController.title = "Editor"
+        self.listController.title = "Products"
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .systemBackground
+        setupSplitView()
+        Task { await refreshList() }
+    }
+
+    private func setupSplitView() {
+        addChild(splitViewController)
+        splitViewController.view.frame = view.bounds
+        splitViewController.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(splitViewController.view)
+        splitViewController.didMove(toParent: self)
+
+        splitViewController.preferredPrimaryColumnWidthFraction = 0.4
+        splitViewController.setViewControllers([listNav, editorNav], for: .doubleColumn)
+
+        // Start with editor blank for compact environments
+        editorController.product = Product.empty()
+    }
+
+    private func showEditor(for product: Product) {
+        editorController.configureWithProduct(product)
+        // In compact width, push editor on navigation
+        if traitCollection.horizontalSizeClass == .compact {
+            if let nav = self.listNav as UINavigationController? {
+                nav.pushViewController(editorController, animated: true)
+            }
+        }
+        // In regular width, editor is already visible in second pane
+    }
+
+    private func refreshList() async {
+        do {
+            let items = try await fetcher.fetchList()
+            await MainActor.run {
+                listController.products = items
+            }
+        } catch {
+            // ignore in demo
+        }
+    }
+
+    // MARK: - ProductListDelegate
+    func didRequestEdit(product: Product) {
+        showEditor(for: product)
+        if traitCollection.horizontalSizeClass == .compact {
+            // In compact, editor is presented via navigation; no further action
+        }
+    }
+
+    func didRequestNewProduct() {
+        showEditor(for: Product.empty())
+    }
+
+    func didDeleteProduct(_ product: Product) {
+        guard let id = product.id else { return }
+        Task {
+            do {
+                try await fetcher.delete(id)
+                await refreshList()
+                if traitCollection.horizontalSizeClass == .compact {
+                    // If editor is visible in compact mode, pop back to list
+                    if let nav = editorNav as UINavigationController? {
+                        if nav.topViewController === editorController {
+                            nav.popToRootViewController(animated: true)
+                        }
+                    }
+                }
+            } catch {
+                // ignore
+            }
+        }
+    }
+
+    // MARK: - ProductEditorDelegate
+    func didSaveProduct(_ product: Product) {
+        Task { await refreshList() }
+        // In regular width, select the saved product in editor
+        if traitCollection.horizontalSizeClass == .regular {
+            editorController.product = product
+        } else {
+            // In compact, ensure editor remains if visible
+        }
+    }
+
+    func didCancelEditing() {
+        if traitCollection.horizontalSizeClass == .compact {
+            if let nav = editorNav as UINavigationController? {
+                if nav.topViewController === editorController {
+                    nav.popViewController(animated: true)
+                }
+            }
+        }
+    }
+
+    func didDeleteProduct(_ product: Product) {
+        didDeleteProduct(product)
+    }
+}
+
+// Note: In a real app, AppDelegate/SceneDelegate would instantiate RootSplitViewController with a concrete fetcher and present it as the root view controller. This single-file implementation provides the core data model, fetcher abstraction, and three controllers wired via a lightweight coordinator pattern suitable for migration to a new technology stack.

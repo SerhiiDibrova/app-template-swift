@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17000" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" colorRenderingIntent="default">
+  <dependencies>
+    <plugIn identifier="com.apple.InterfaceBuilder.CocoaTouchPlugins" version="17001"/>
+  </dependencies>
+  <objects>
+    <placeholder placeholderIdentifier="IBFilesOwner" id="FOW" userLabel="File's Owner" customClass="FormLoginViewController" customModule="$(PRODUCT_MODULE_NAME)"/>
+    <viewController id="VC" sceneMemberID="viewController" customClass="FormLoginViewController" customModule="$(PRODUCT_MODULE_NAME)">
+      <view key="view" id="VIEW_ROOT" userLabel="View" translatesAutoresizingMaskIntoConstraints="NO" clipsSubviews="YES">
+        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+        <subviews>
+          <textField id="TXT_USER_ID" userLabel="txtUserId" text="" translatesAutoresizingMaskIntoConstraints="NO" borderStyle="roundedRect" placeholder="USER_ID_PLACEHOLDER" autocapitalizationType="0" keyboardType="default" secureTextEntry="NO" textColor="#000000" />
+          <textField id="TXT_PASSWORD" userLabel="txtPassword" text="" translatesAutoresizingMaskIntoConstraints="NO" borderStyle="roundedRect" placeholder="PASSWORD_PLACEHOLDER" autocapitalizationType="none" keyboardType="default" secureTextEntry="YES" textColor="#000000" />
+          <button id="BTN_LOGIN" userLabel="btnLogin" title="LOGIN_BUTTON_TITLE" translatesAutoresizingMaskIntoConstraints="NO" type="system">
+            <rect key="frame" x="125" y="230" width="125" height="40"/>
+            <state key="normal" title="LOGIN_BUTTON_TITLE"/>
+          </button>
+          <label id="LBL_FORGET_PASSWORD" userLabel="lblForgetPassword" text="FORGET_PASSWORD_LABEL" translatesAutoresizingMaskIntoConstraints="NO" textColor="#007aff">
+            <rect key="frame" x="140" y="290" width="110" height="21"/>
+          </label>
+        </subviews>
+      </view>
+      <constraints>
+        <constraint firstItem="TXT_USER_ID" firstAttribute="top" secondItem="VIEW_ROOT" secondAttribute="top" id="C1" constant="120"/>
+        <constraint firstItem="TXT_USER_ID" firstAttribute="leading" secondItem="VIEW_ROOT" secondAttribute="leading" id="C2" constant="20"/>
+        <constraint firstItem="TXT_USER_ID" firstAttribute="trailing" secondItem="VIEW_ROOT" secondAttribute="trailing" id="C3" constant="-20"/>
+        <constraint firstItem="TXT_USER_ID" firstAttribute="height" secondItem="NONE" secondAttribute="HEIGHT" id="C4" constant="34"/>
+        
+        <constraint firstItem="TXT_PASSWORD" firstAttribute="top" secondItem="TXT_USER_ID" secondAttribute="bottom" id="C5" constant="20"/>
+        <constraint firstItem="TXT_PASSWORD" firstAttribute="leading" secondItem="VIEW_ROOT" secondAttribute="leading" id="C6" constant="20"/>
+        <constraint firstItem="TXT_PASSWORD" firstAttribute="trailing" secondItem="VIEW_ROOT" secondAttribute="trailing" id="C7" constant="-20"/>
+        <constraint firstItem="TXT_PASSWORD" firstAttribute="height" secondItem="NONE" secondAttribute="HEIGHT" id="C8" constant="34"/>
+        
+        <constraint firstItem="BTN_LOGIN" firstAttribute="top" secondItem="TXT_PASSWORD" secondAttribute="bottom" id="C9" constant="40"/>
+        <constraint firstItem="BTN_LOGIN" firstAttribute="centerX" secondItem="VIEW_ROOT" secondAttribute="centerX" id="C10" constant="0"/>
+        <constraint firstItem="BTN_LOGIN" firstAttribute="width" secondItem="NONE" secondAttribute="WIDTH" id="C11" constant="140"/>
+        <constraint firstItem="BTN_LOGIN" firstAttribute="height" secondItem="NONE" secondAttribute="HEIGHT" id="C12" constant="40"/>
+        
+        <constraint firstItem="LBL_FORGET_PASSWORD" firstAttribute="top" secondItem="BTN_LOGIN" secondAttribute="bottom" id="C13" constant="20"/>
+        <constraint firstItem="LBL_FORGET_PASSWORD" firstAttribute="centerX" secondItem="VIEW_ROOT" secondAttribute="centerX" id="C14" constant="0"/>
+        <constraint firstItem="LBL_FORGET_PASSWORD" firstAttribute="height" secondItem="NONE" secondAttribute="HEIGHT" id="C15" constant="21"/>
+      </constraints>
+      <connections>
+        <outlet property="txtUserId" destination="FOW" id="OUTLET_TXT_USER_ID"/>
+        <outlet property="txtPassword" destination="FOW" id="OUTLET_TXT_PASSWORD"/>
+        <outlet property="lblForgetPassword" destination="FOW" id="OUTLET_LBL_FORGET_PASSWORD"/>
+        <action selector="loginTapped:" destination="FOW" event="touchUpInside" id="ACTION_LOGIN_TAPPED"/>
+      </connections>
+    </viewController>
+    <placeholder placeholderIdentifier="IBFirstResponder" id="FIRST_RESPONDER" userLabel="First Responder"/>
+  </objects>
+</document>

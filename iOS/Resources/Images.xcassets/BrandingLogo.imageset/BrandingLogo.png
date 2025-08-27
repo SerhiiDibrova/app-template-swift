@@ -1,0 +1,49 @@
+package iOS
+
+import SwiftUI
+import UIKit
+
+public struct BrandHeaderView: View {
+    private var brandingImage: UIImage? {
+        UIImage(named: "BrandingLogo")
+    }
+
+    public init() {}
+
+    public var body: some View {
+        HStack {
+            if let ui = brandingImage {
+                Image(uiImage: ui)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 64, height: 64)
+            } else {
+                Rectangle()
+                    .fill(Color.clear)
+                    .frame(width: 64, height: 64)
+            }
+        }
+        .padding(.leading, 16)
+        .frame(height: 64)
+    }
+}
+
+public struct LeftMenuView: View {
+    public init() {}
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            BrandHeaderView()
+            Spacer()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+#if DEBUG
+struct BrandingViews_Previews: PreviewProvider {
+    static var previews: some View {
+        LeftMenuView()
+    }
+}
+#endif

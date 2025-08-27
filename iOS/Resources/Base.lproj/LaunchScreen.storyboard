@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard" version="3.0" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES">
+  <scenes>
+    <scene sceneID="SCN_LAUNCH" lastCommitted="1">
+      <objects>
+        <viewController id="VC_LAUNCH" sceneMemberID="viewController">
+          <view key="view" id="VIEW_00001" userLabel="Launch View">
+            <rect key="frame" x="0.0" y="0.0" width="600" height="600"/>
+            <color key="backgroundColor" colorSpace="named" name="LaunchScreenBackgroundColor"/>
+            <subviews>
+              <imageView id="IMG_00001" userLabel="LaunchLogo" translatesAutoresizingMaskIntoConstraints="NO" contentMode="scaleAspectFit" accessibilityLabel="App branding logo" accessibilityHint="Branding image for app during launch">
+                <image key="image" name="AppLogo"/>
+              </imageView>
+            </subviews>
+            <constraints>
+              <constraint firstItem="IMG_00001" firstAttribute="centerX" secondItem="VIEW_00001" secondAttribute="centerX" id="CTR_00001" relation="equal" constant="0"/>
+              <constraint firstItem="IMG_00001" firstAttribute="centerY" secondItem="VIEW_00001" secondAttribute="centerY" id="CTR_00002" relation="equal" constant="0"/>
+              <constraint firstItem="IMG_00001" firstAttribute="width" relation="equal" constant="120" id="CONST_WIDTH"/>
+              <constraint firstItem="IMG_00001" firstAttribute="height" relation="equal" constant="120" id="CONST_HEIGHT"/>
+            </constraints>
+          </view>
+        </viewController>
+      </objects>
+    </scene>
+  </scenes>
+</document>

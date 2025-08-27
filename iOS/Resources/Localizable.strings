@@ -1,0 +1,151 @@
+import Foundation
+
+public enum LocalizationKey: String {
+    case settings_title = "settings_title"
+    case section_general = "section_general"
+    case section_display = "section_display"
+    case section_inventory = "section_inventory"
+    case section_data = "section_data"
+    case section_integrations = "section_integrations"
+    case label_language = "label_language"
+    case label_theme = "label_theme"
+    case label_launch_on_startup = "label_launch_on_startup"
+    case label_auto_save = "label_auto_save"
+    case grid_density = "grid_density"
+    case font_size = "font_size"
+    case item_card_size = "item_card_size"
+    case data_refresh_interval = "data_refresh_interval"
+    case bind_on_start = "bind_on_start"
+    case connection_status = "connection_status"
+    case button_reset_defaults = "button_reset_defaults"
+    case button_save = "button_save"
+    case button_cancel = "button_cancel"
+    case helper_text = "helper_text"
+}
+
+public struct LocalizedStrings {
+    private static let enTranslations: [LocalizationKey: String] = [
+        .settings_title: "Settings",
+        .section_general: "General",
+        .section_display: "Display",
+        .section_inventory: "Inventory",
+        .section_data: "Data",
+        .section_integrations: "Integrations",
+        .label_language: "Language",
+        .label_theme: "Theme",
+        .label_launch_on_startup: "Launch on startup",
+        .label_auto_save: "Auto-save",
+        .grid_density: "Grid density",
+        .font_size: "Font size",
+        .item_card_size: "Item card size",
+        .data_refresh_interval: "Data refresh interval",
+        .bind_on_start: "Bind on start",
+        .connection_status: "Connection status",
+        .button_reset_defaults: "Reset to Defaults",
+        .button_save: "Save",
+        .button_cancel: "Cancel",
+        .helper_text: "Helper texts"
+    ]
+
+    private static let esTranslations: [LocalizationKey: String] = [
+        .settings_title: "Configuración",
+        .section_general: "General",
+        .section_display: "Pantalla",
+        .section_inventory: "Inventario",
+        .section_data: "Datos",
+        .section_integrations: "Integraciones",
+        .label_language: "Idioma",
+        .label_theme: "Tema",
+        .label_launch_on_startup: "Iniciar al inicio",
+        .label_auto_save: "Guardado automático",
+        .grid_density: "Densidad de cuadrícula",
+        .font_size: "Tamaño de fuente",
+        .item_card_size: "Tamaño de la tarjeta de artículo",
+        .data_refresh_interval: "Intervalo de actualización de datos",
+        .bind_on_start: "Vincular al inicio",
+        .connection_status: "Estado de la conexión",
+        .button_reset_defaults: "Restablecer a valores predeterminados",
+        .button_save: "Guardar",
+        .button_cancel: "Cancelar",
+        .helper_text: "Texto de ayuda"
+    ]
+
+    private static let deTranslations: [LocalizationKey: String] = [
+        .settings_title: "Einstellungen",
+        .section_general: "Allgemein",
+        .section_display: "Anzeige",
+        .section_inventory: "Inventar",
+        .section_data: "Daten",
+        .section_integrations: "Integrationen",
+        .label_language: "Sprache",
+        .label_theme: "Design",
+        .label_launch_on_startup: "Beim Start starten",
+        .label_auto_save: "Automatische Speicherung",
+        .grid_density: "Rasterdichte",
+        .font_size: "Schriftgröße",
+        .item_card_size: "Artikelkarten-Größe",
+        .data_refresh_interval: "Datenaktualisierungsintervall",
+        .bind_on_start: "Beim Start binden",
+        .connection_status: "Verbindungsstatus",
+        .button_reset_defaults: "Auf Voreinstellungen zurücksetzen",
+        .button_save: "Speichern",
+        .button_cancel: "Abbrechen",
+        .helper_text: "Hilfetexte"
+    ]
+
+    private static var dictionaries: [String: [LocalizationKey: String]] = [
+        "en": enTranslations,
+        "es": esTranslations,
+        "de": deTranslations
+    ]
+
+    private static var currentLanguageCode: String = Locale.current.languageCode ?? "en"
+
+    public static func setLanguage(_ code: String) {
+        if dictionaries[code] != nil {
+            currentLanguageCode = code
+        } else {
+            currentLanguageCode = "en"
+        }
+    }
+
+    public static func localizedString(forKey key: LocalizationKey) -> String {
+        if let value = dictionaries[currentLanguageCode]?[key] {
+            return value
+        }
+        if let value = enTranslations[key] {
+            return value
+        }
+        return key.rawValue
+    }
+
+    public static var availableLanguages: [String] {
+        Array(dictionaries.keys)
+    }
+}
+
+#if canImport(XCTest)
+import XCTest
+
+final class LocalizationTests: XCTestCase {
+    func testEnglishStrings() {
+        LocalizedStrings.setLanguage("en")
+        XCTAssertEqual(LocalizedStrings.localizedString(forKey: .settings_title), "Settings")
+    }
+
+    func testSpanishStrings() {
+        LocalizedStrings.setLanguage("es")
+        XCTAssertEqual(LocalizedStrings.localizedString(forKey: .settings_title), "Configuración")
+    }
+
+    func testGermanStrings() {
+        LocalizedStrings.setLanguage("de")
+        XCTAssertEqual(LocalizedStrings.localizedString(forKey: .settings_title), "Einstellungen")
+    }
+
+    func testFallbackToEnglishForUnsupported() {
+        LocalizedStrings.setLanguage("fr")
+        XCTAssertEqual(LocalizedStrings.localizedString(forKey: .settings_title), "Settings")
+    }
+}
+#endif
